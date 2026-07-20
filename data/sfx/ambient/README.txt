@@ -1,0 +1,1 @@
+Drop your office-ambience/background-chatter file here (.wav or .mp3, one file). It loops continuously at low volume for the whole call. Set AMBIENT_NOISE_PATH in .env to the full path, e.g. ./data/sfx/ambient/office.mp3

@@ -1,0 +1,34 @@
+# Secrets — real values go in .env (untracked); see .env.example for the
+# variable list. This was previously missing here, which is how .env ended
+# up committed with live API keys in the original repo's history.
+.env
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs and runtime output
+logs/
+*.log
+
+# Audio test/debug output (e.g. AUDIO_DEBUG_PATH dumps) — NOT the app's
+# actual audio assets, which are explicitly un-ignored below since they're
+# required at runtime (filler typing SFX, ambient noise loop) and would
+# otherwise be silently missing from a fresh clone.
+*.wav
+*.mp3
+!data/sfx/**
+
+# RAG local vector store (generated output — rebuild via run_ingest.py)
+data/rag_store/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1 @@
+Drop your keyboard-typing sound effect files here (.wav or .mp3, any number of files). They'll be auto-loaded at startup, looped under filler speech at low volume, and randomly picked from if there's more than one.

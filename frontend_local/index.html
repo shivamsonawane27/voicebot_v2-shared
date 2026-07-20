@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naina — Customer Care</title>
+<style>
+  :root {
+    --dsp-primary: #0E1D35;    /* dark navy — header, bot bubbles, page base */
+    --dsp-secondary: #00C7B2;  /* teal — accents, buttons, live indicator */
+    --dsp-additional: #003A5D; /* medium blue — gradients, panels */
+    --text-on-dark: #F4F7FA;
+    --text-muted: #9FB0C3;
+    --bubble-user-bg: #FFFFFF;
+    --bubble-user-text: #0E1D35;
+    --end-call-red: #E5484D;
+    --panel-border: rgba(0, 199, 178, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, var(--dsp-primary) 0%, var(--dsp-additional) 100%);
+    color: var(--text-on-dark);
+    display: flex;
+    overflow: hidden;
+  }
+
+  .layout {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+  }
+
+  /* ── Left: settings panel ──────────────────────────────────────────── */
+  .settings-panel {
+    width: 34%;
+    min-width: 300px;
+    max-width: 420px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 28px 24px;
+    border-right: 1px solid var(--panel-border);
+    background: rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+  }
+
+  .settings-panel::-webkit-scrollbar { width: 5px; }
+  .settings-panel::-webkit-scrollbar-thumb { background: rgba(0, 199, 178, 0.25); border-radius: 3px; }
+
+  .settings-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--dsp-secondary);
+    color: var(--dsp-primary);
+    font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .settings-brand .name { font-size: 16px; font-weight: 700; }
+  .settings-brand .role { font-size: 11.5px; color: var(--text-muted); }
+
+  .settings-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 24px 0 10px;
+  }
+  .settings-title:first-of-type { margin-top: 0; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13.5px;
+  }
+  .setting-row .k { color: var(--text-muted); }
+  .setting-row .v { color: var(--text-on-dark); font-weight: 600; text-align: right; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge.on { background: rgba(0, 199, 178, 0.18); color: var(--dsp-secondary); }
+  .badge.off { background: rgba(159, 176, 195, 0.15); color: var(--text-muted); }
+
+  .prompt-box {
+    margin-top: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+  }
+  .prompt-box::-webkit-scrollbar { width: 4px; }
+  .prompt-box::-webkit-scrollbar-thumb { background: rgba(0, 199, 178, 0.25); border-radius: 3px; }
+
+  .settings-empty {
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 12px 0;
+  }
+
+  /* ── Right: call panel ─────────────────────────────────────────────── */
+  .call-panel {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .call-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--panel-border);
+    flex-shrink: 0;
+  }
+  .call-header h1 { font-size: 17px; font-weight: 700; }
+  .call-header .subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .call-header-right { display: flex; align-items: center; gap: 18px; }
+
+  .status-chip { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #6b7688;
+  }
+  .live-dot.live {
+    background: var(--dsp-secondary);
+    box-shadow: 0 0 0 0 rgba(0, 199, 178, 0.6);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0, 199, 178, 0.55); }
+    70%  { box-shadow: 0 0 0 8px rgba(0, 199, 178, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 199, 178, 0); }
+  }
+
+  .call-timer { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-muted); }
+
+  .btn {
+    border: none; cursor: pointer;
+    padding: 10px 26px;
+    border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-start { background: var(--dsp-secondary); color: var(--dsp-primary); }
+  .btn-start:hover:not(:disabled) { opacity: 0.92; }
+  .btn-end { background: var(--end-call-red); color: #fff; }
+  .btn-end:hover:not(:disabled) { opacity: 0.92; }
+
+  /* ── Transcript ─────────────────────────────────────────────────────── */
+  .transcript {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 28px 10%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .transcript::-webkit-scrollbar { width: 6px; }
+  .transcript::-webkit-scrollbar-thumb { background: rgba(0, 199, 178, 0.25); border-radius: 3px; }
+
+  .transcript-empty {
+    margin: auto;
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 340px;
+  }
+  .transcript-empty .icon {
+    width: 90px; height: 90px; border-radius: 50%;
+    margin: 0 auto 18px;
+    background: radial-gradient(circle at 35% 30%, var(--dsp-secondary), var(--dsp-additional));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 800; color: var(--dsp-primary);
+  }
+  .transcript-empty h2 { font-size: 18px; color: var(--text-on-dark); margin-bottom: 6px; }
+  .transcript-empty p { font-size: 13.5px; line-height: 1.5; }
+
+  .bubble-row { display: flex; gap: 10px; max-width: 65%; animation: fadeIn 0.25s ease; }
+  .bubble-row.bot { align-self: flex-start; }
+  .bubble-row.user { align-self: flex-end; flex-direction: row-reverse; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+  }
+  .bubble-row.bot .avatar { background: var(--dsp-secondary); color: var(--dsp-primary); }
+  .bubble-row.user .avatar { background: rgba(244, 247, 250, 0.15); color: var(--text-on-dark); }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .bubble-row.bot .bubble {
+    background: var(--dsp-primary);
+    border: 1px solid rgba(0, 199, 178, 0.25);
+    color: var(--text-on-dark);
+    border-bottom-left-radius: 4px;
+  }
+  .bubble-row.user .bubble {
+    background: var(--bubble-user-bg);
+    color: var(--bubble-user-text);
+    border-bottom-right-radius: 4px;
+  }
+
+  .call-ended-banner {
+    align-self: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; }
+    .settings-panel { width: 100%; max-width: none; height: 40%; border-right: none; border-bottom: 1px solid var(--panel-border); }
+    .call-panel { height: 60%; }
+    .transcript { padding: 20px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── Left: settings ─────────────────────────────────────────────── -->
+  <div class="settings-panel">
+    <div class="settings-brand">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="name">Naina</div>
+        <div class="role">Bot Settings</div>
+      </div>
+    </div>
+
+    <div id="settings-body">
+      <div class="settings-empty">Waiting for backend connection…</div>
+    </div>
+  </div>
+
+  <!-- ── Right: call ────────────────────────────────────────────────── -->
+  <div class="call-panel">
+    <div class="call-header">
+      <div>
+        <h1>Naina — Customer Care</h1>
+        <div class="subtitle">Local call simulation</div>
+      </div>
+      <div class="call-header-right">
+        <span class="status-chip"><span class="live-dot" id="live-dot"></span><span id="status-text">Offline</span></span>
+        <span class="call-timer" id="call-timer"></span>
+        <button class="btn btn-start" id="btn-start">Start Call</button>
+        <button class="btn btn-end" id="btn-end" style="display:none;">End Call</button>
+      </div>
+    </div>
+
+    <div class="transcript" id="transcript">
+      <div class="transcript-empty" id="transcript-empty">
+        <div class="icon">N</div>
+        <h2>No call yet</h2>
+        <p>Click "Start Call" to begin. Audio plays through your speakers/mic locally — this page only mirrors the transcript.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const WS_URL = "ws://localhost:8765";
+
+  const transcriptEl   = document.getElementById("transcript");
+  const emptyStateEl   = document.getElementById("transcript-empty");
+  const liveDot        = document.getElementById("live-dot");
+  const statusText     = document.getElementById("status-text");
+  const callTimerEl    = document.getElementById("call-timer");
+  const btnStart       = document.getElementById("btn-start");
+  const btnEnd         = document.getElementById("btn-end");
+  const settingsBodyEl = document.getElementById("settings-body");
+
+  let ws = null;
+  let callStartTime = null;
+  let timerInterval = null;
+  let inCall = false;
+
+  // ── Settings panel ──────────────────────────────────────────────────
+
+  const STT_LABELS = { whisper: "Whisper (local)", deepgram: "Deepgram (cloud)", sarvam: "Sarvam AI (cloud)" };
+  const TTS_LABELS = { elevenlabs: "ElevenLabs", sarvam: "Sarvam AI (Indian voices)" };
+
+  function escapeHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function renderSettings(data) {
+    const stt = STT_LABELS[data.stt_provider] || data.stt_provider;
+    const tts = TTS_LABELS[data.tts_provider] || data.tts_provider;
+
+    settingsBodyEl.innerHTML = `
+      <div class="settings-title">Speech-to-Text</div>
+      <div class="setting-row"><span class="k">Provider</span><span class="v">${escapeHtml(stt)}</span></div>
+      <div class="setting-row"><span class="k">Model</span><span class="v">${escapeHtml(data.stt_model)}</span></div>
+
+      <div class="settings-title">Text-to-Speech</div>
+      <div class="setting-row"><span class="k">Provider</span><span class="v">${escapeHtml(tts)}</span></div>
+      <div class="setting-row"><span class="k">Voice</span><span class="v">${escapeHtml(data.tts_voice)}</span></div>
+      <div class="setting-row"><span class="k">Model</span><span class="v">${escapeHtml(data.tts_model)}</span></div>
+
+      <div class="settings-title">Behavior</div>
+      <div class="setting-row">
+        <span class="k">Barge-in (interrupt bot)</span>
+        <span class="badge ${data.barge_in_enabled ? 'on' : 'off'}">${data.barge_in_enabled ? 'ON' : 'OFF'}</span>
+      </div>
+      <div class="setting-row">
+        <span class="k">Live fillers</span>
+        <span class="badge ${data.fillers_enabled ? 'on' : 'off'}">${data.fillers_enabled ? 'ON' : 'OFF'}</span>
+      </div>
+
+      <div class="settings-title">Greeting</div>
+      <div class="prompt-box">${escapeHtml(data.greeting)}</div>
+
+      <div class="settings-title">System Prompt</div>
+      <div class="prompt-box">${escapeHtml(data.system_prompt)}</div>
+    `;
+  }
+
+  // ── Call state ───────────────────────────────────────────────────────
+
+  function setLive(isLive) {
+    liveDot.classList.toggle("live", isLive);
+    statusText.textContent = isLive ? "In call" : "Offline";
+  }
+
+  function startTimer() {
+    callStartTime = Date.now();
+    timerInterval = setInterval(() => {
+      const secs = Math.floor((Date.now() - callStartTime) / 1000);
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      callTimerEl.textContent = `${m}:${s}`;
+    }, 500);
+  }
+  function stopTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+  }
+
+  function addBubble(role, text) {
+    if (emptyStateEl) emptyStateEl.remove();
+    const row = document.createElement("div");
+    row.className = `bubble-row ${role}`;
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "bot" ? "N" : "Y";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    transcriptEl.appendChild(row);
+    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+  }
+
+  function enterCallUI() {
+    inCall = true;
+    setLive(true);
+    startTimer();
+    btnStart.style.display = "none";
+    btnEnd.style.display = "inline-block";
+  }
+
+  function endCallUI(reason) {
+    inCall = false;
+    stopTimer();
+    setLive(false);
+    btnEnd.style.display = "none";
+    btnStart.style.display = "inline-block";
+    btnStart.disabled = false;
+    btnStart.textContent = "Start Call";
+    if (reason) {
+      const banner = document.createElement("div");
+      banner.className = "call-ended-banner";
+      banner.textContent = reason;
+      transcriptEl.appendChild(banner);
+      transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    }
+  }
+
+  function connect(requestStartOnOpen) {
+    if (requestStartOnOpen) {
+      btnStart.disabled = true;
+      btnStart.textContent = "Connecting…";
+    }
+    ws = new WebSocket(WS_URL);
+
+    ws.onopen = () => {
+      // Connecting is silent by default (just enough to receive the
+      // "settings" snapshot for the left panel) — the backend won't speak
+      // a greeting or start listening until it actually receives
+      // "start_call", which only happens when the button is clicked.
+      if (requestStartOnOpen) {
+        ws.send(JSON.stringify({ type: "start_call" }));
+      }
+    };
+
+    ws.onmessage = (event) => {
+      let msg;
+      try { msg = JSON.parse(event.data); } catch { return; }
+      const { type, data } = msg;
+
+      if (type === "settings") {
+        renderSettings(data);
+        return;
+      }
+
+      if (type === "greeting") {
+        // Greeting is always the first event of a call — clear out the
+        // previous call's bubbles so a new call starts with a fresh
+        // transcript instead of appending below the old one. The
+        // transcript otherwise stays on screen after a call ends, until
+        // this fires again for the next call (per the user's request).
+        transcriptEl.innerHTML = "";
+        if (!inCall) enterCallUI();
+        addBubble("bot", data.text);
+      } else if (type === "bot_text" || type === "filler") {
+        // Fillers are real, live-synthesized speech ("let me check that
+        // for you...") — not a debug marker — so they render as a normal
+        // bot bubble just like bot_text. Only "partial" and "latency" are
+        // debug-only and stay excluded from the transcript.
+        if (!inCall) enterCallUI();
+        addBubble("bot", data.text);
+      } else if (type === "user_text") {
+        addBubble("user", data.text);
+      } else if (type === "call_ended") {
+        // Backend finished this call and is now waiting for a "start_call"
+        // message before it begins the next one — the socket itself stays
+        // open (run_frontend.py's server survives across calls), so this
+        // does NOT go through ws.onclose.
+        endCallUI("Call ended.");
+      }
+    };
+
+    ws.onclose = () => {
+      // A real close only happens if the Python process itself exits
+      // (Ctrl+C while idle between calls, or a crash) — call-to-call
+      // transitions use the "call_ended" message above instead, so the
+      // socket normally stays open the whole session.
+      endCallUI(null);
+      setLive(false);
+      statusText.textContent = "Backend disconnected";
+      btnStart.textContent = "Start Call";
+      btnStart.disabled = false;
+    };
+
+    ws.onerror = () => {
+      ws.close();
+    };
+  }
+
+  btnStart.addEventListener("click", () => {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      // Already connected (e.g. from the silent settings-fetch on page
+      // load) — just ask the backend to begin the call rather than
+      // opening a second WebSocket connection.
+      btnStart.disabled = true;
+      btnStart.textContent = "Connecting…";
+      ws.send(JSON.stringify({ type: "start_call" }));
+    } else {
+      connect(true);
+    }
+  });
+
+  btnEnd.addEventListener("click", () => {
+    // Visual-only — ends the on-screen call view. The actual conversation
+    // is driven entirely by the Python process (mic/speaker are local, not
+    // routed through this page), so this does not stop the backend; the
+    // real call ends the same way it always has (say "that's it"/"bye",
+    // or Ctrl+C in the terminal running run_frontend.py). The socket is
+    // left open so "Start Call" can request a new call afterward.
+    endCallUI("Call view closed.");
+  });
+
+  // Connect on load, but silently — this only fetches the read-only
+  // "settings" snapshot for the left panel. The backend now always waits
+  // for an explicit "start_call" message (see run_frontend.py) before it
+  // speaks a greeting or starts listening, so nothing happens on the call
+  // side until "Start Call" is actually clicked.
+  window.addEventListener("load", () => connect(false));
+</script>
+
+</body>
+</html>

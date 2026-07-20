@@ -1,0 +1,44 @@
+python-dotenv==1.0.1
+rich==13.7.1
+rapidfuzz==3.9.3
+requests==2.32.3
+numpy==1.26.4
+sounddevice==0.4.7
+webrtcvad-wheels==2.0.14   # fork with prebuilt wheels (incl. macOS/Apple Silicon) — same `import webrtcvad`
+
+# Async support
+aiohttp==3.14.1
+
+# Audio denoising
+noisereduce==3.0.2
+scipy==1.11.4
+
+# Optional: for MP3 decoding
+pydub==0.25.1
+
+# Deepgram STT (used when STT_PROVIDER=deepgram)
+# No extra package needed — uses requests (already listed above)
+# Optional: install the official SDK for streaming support later
+# deepgram-sdk==3.7.1
+
+# Sarvam AI TTS (used when TTS_PROVIDER=sarvam)
+# No extra package needed — uses requests + base64 (stdlib)
+# Official SDK if preferred: sarvamai==0.1.0
+
+# Streaming STT (Deepgram STT_PROVIDER=deepgram + DEEPGRAM_STT_MODE=streaming,
+# or Sarvam STT_PROVIDER=sarvam) — both use raw WebSocket streaming
+websocket-client==1.9.0
+
+# RAG (data/kb_docs/ -> data/rag_store/, see run_ingest.py / test_rag.py)
+# Embedding model: sentence-transformers/LaBSE (see src/rag/ingest.py) —
+# benchmarked directly against this project's KB across 4 languages before
+# switching from multilingual-e5-base; see retriever.py for details.
+chromadb==1.5.9
+sentence-transformers==5.6.0
+python-docx==1.2.0
+pypdf==6.14.2
+
+# Local demo frontend (run_frontend.py) — server-side WebSocket broadcast,
+# NOT the same package as websocket-client above (that's for outbound STT/TTS
+# connections; this is for accepting inbound connections from the browser UI)
+websockets==16.0

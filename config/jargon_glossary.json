@@ -1,0 +1,19 @@
+{
+  "_comment": "Platform-specific jargon pulled from data/kb_docs/. 'term' is the correct spelling as it appears in the KB (and therefore what the RAG embeddings were built on); 'stt_confusions' lists sound-alike mishearings the STT has actually produced (e.g. RTA -> RTI) or is likely to, given the acronym. Add to a term's stt_confusions list as new mishearings are observed live — see OrchestratorV2._load_jargon_glossary / _apply_jargon_corrections in src/core/orchestrator.py for how this file is used: a deterministic regex correction pass before KB retrieval, plus the same list handed to the LLM's query-cleanup step so it also fixes unlisted mishearings and keeps these terms in Roman script even when replying in Hindi/other languages (translating/transliterating them would break the match against the English KB docs).",
+  "terms": [
+    {"term": "RTA", "stt_confusions": ["RTI", "R T A", "are tee ay"]},
+    {"term": "ARN", "stt_confusions": ["AR N", "urn", "are en", "A R N"]},
+    {"term": "KYC", "stt_confusions": ["K Y C", "casey"]},
+    {"term": "eSign", "stt_confusions": ["e sign", "easy sign", "e-sign"]},
+    {"term": "2FA", "stt_confusions": ["two FA", "to FA", "two factor A"]},
+    {"term": "OTP", "stt_confusions": ["O T P"]},
+    {"term": "NAV", "stt_confusions": []},
+    {"term": "SIP", "stt_confusions": []},
+    {"term": "MFD", "stt_confusions": ["M F D"]},
+    {"term": "BSE", "stt_confusions": ["B S E"]},
+    {"term": "NSE", "stt_confusions": ["N S E"]},
+    {"term": "MFU", "stt_confusions": ["M F U"]},
+    {"term": "Download Centre", "stt_confusions": ["download center"]},
+    {"term": "CompoundExpress", "stt_confusions": ["compound express"]}
+  ]
+}

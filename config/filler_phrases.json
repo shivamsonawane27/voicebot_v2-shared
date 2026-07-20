@@ -1,0 +1,45 @@
+{
+  "_comment": "Live call-center filler phrases spoken while the LLM is processing, keyed by BCP-47 language code (matches LANG_DISPLAY in orchestrator.py). Spoken live via TTS each turn (not pre-cached), so edit freely without touching code. en-IN and hi-IN are the ones actually tested against a live Sarvam voice for this project. The other 7 languages are best-effort phrasing, NOT verified by a native speaker — review before relying on them in a demo where accuracy matters. Any language missing here, or with an empty list, falls back to en-IN.",
+
+  "en-IN": [
+    "Sure, let me check that for you.",
+    "Hmmm  One moment please, I'm looking into it.",
+    "Just a second, checking that now.",
+    "Hmmm  Please stay on the line while I check."
+  ],
+  "hi-IN": [
+    "Hmmm  Ek second, main check kar rahi hoon.",
+    "Thoda ruko please, main dekh rahi hoon.",
+    "Hmmm  Bas ek minute, abhi batati hoon.",
+    "Please line par rahiye, main check kar rahi hoon."
+  ],
+
+  "ta-IN": [
+    "Oru second, naan check pannitu varen.",
+    "Hmm Konjam wait pannunga, paakiren."
+  ],
+  "te-IN": [
+    "Okka second, nenu check chestunnanu.",
+    "Hmmm  Konchem wait cheyandi, chustunnanu."
+  ],
+  "kn-IN": [
+    "Hmm Ondu second, naanu check maadthiddene.",
+    "Swalpa wait maadi, nodthiddene."
+  ],
+  "ml-IN": [
+    "Hmmm Oru second, njan check cheyyunnu.",
+    "Kurച്ച് wait cheyyu, njan nokkunnu."
+  ],
+  "mr-IN": [
+    "Hmmm Ek second, mi check karte aahe.",
+    "Thoda wait kara please, mi baghte aahe."
+  ],
+  "bn-IN": [
+    "Ek second, ami check korchi.",
+    "Hmmm Please ektu wait korun, ami dekhchi."
+  ],
+  "gu-IN": [
+    "Hmmm Ek second, hu check kari rahi chu.",
+    "Thodu wait karo please, hu joi rahi chu."
+  ]
+}

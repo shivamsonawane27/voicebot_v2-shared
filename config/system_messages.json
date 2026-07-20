@@ -1,0 +1,204 @@
+{
+  "_comment": "Hardcoded bot utterances (silence prompts, fallback, handoff confirm/decline) keyed by message type, then by BCP-47 language code (matches LANG_DISPLAY in orchestrator.py). Each language has 2-3 phrasing variants — one is picked at random per use (see OrchestratorV2._pick_message) so repeated calls don't sound robotic. en-IN and hi-IN are the ones actually tested against a live Sarvam voice for this project. The other 6 languages are best-effort romanized phrasing, NOT verified by a native speaker — review before relying on them in a demo where accuracy matters. Any language missing here, or with an empty list, falls back to en-IN.",
+
+  "silence_prompt": {
+    "en-IN": [
+      "Are you still there?",
+      "Hello, are you still with me?",
+      "Just checking — are you still on the line?"
+    ],
+    "hi-IN": [
+      "क्या आप अभी भी वहाँ हैं?",
+      "हैलो, क्या आप लाइन पर हैं?",
+      "जी, क्या आप सुन पा रहे हैं?"
+    ],
+    "ta-IN": [
+      "Neenga innum irukkinga?",
+      "Hello, line-la irukkinga?"
+    ],
+    "te-IN": [
+      "Meeru inka unnara?",
+      "Hello, meeru line lo unnara?"
+    ],
+    "kn-IN": [
+      "Neevu innu ideera?",
+      "Hello, neevu line nalli ideera?"
+    ],
+    "ml-IN": [
+      "Ningal ippozhum undo?",
+      "Hello, ningal line il undo?"
+    ],
+    "mr-IN": [
+      "Tumhi ajun tithe aahat ka?",
+      "Hello, tumhi line var aahat ka?"
+    ],
+    "bn-IN": [
+      "Apni ki ekhono achen?",
+      "Hello, apni line-e achen?"
+    ],
+    "gu-IN": [
+      "Tame haju pan tya cho?",
+      "Hello, tame line par cho?"
+    ]
+  },
+
+  "silence_farewell": {
+    "en-IN": [
+      "Due to no response I'm ending the call. Feel free to reach out again. Thank you!",
+      "Since I haven't heard from you, I'll end the call here. Please call back anytime. Thank you!"
+    ],
+    "hi-IN": [
+      "कोई जवाब न मिलने के कारण मैं call समाप्त कर रही हूं। किसी भी सहायता के लिए फिर से call करें। धन्यवाद!",
+      "आपकी तरफ से कोई जवाब नहीं आया, इसलिए मैं call बंद कर रही हूं। ज़रूरत पड़ने पर दोबारा call करें। धन्यवाद!"
+    ],
+    "ta-IN": [
+      "Pathil kidaikkaadhadhaal naan call-ai mudikkiren. Thevai irundhaal meendum call pannunga. Nandri!"
+    ],
+    "te-IN": [
+      "Meeru respond avvakapovadam valla nenu call ni mugistunnanu. Avasaram unte malli call cheyandi. Dhanyavadalu!"
+    ],
+    "kn-IN": [
+      "Neevu respond maadadiruvudarinda naanu call mugisuttiddene. Beku ansidre matte call maadi. Dhanyavaadagalu!"
+    ],
+    "ml-IN": [
+      "Ningal respond cheyyatha karanam njan call avasanippikkunnu. Aavashyamenkil veendum call cheyyu. Nanni!"
+    ],
+    "mr-IN": [
+      "Tumhi pratisaad na dilyamule mi call sampavat aahe. Garaj vatlyas punha call kara. Dhanyavaad!"
+    ],
+    "bn-IN": [
+      "Kono uttor na pawar karone ami call ses korchi. Dorkar hole abar call korun. Dhonnobad!"
+    ],
+    "gu-IN": [
+      "Tamaro javab na malva na karane hu call bandh kari rahi chu. Jarur pade to farithi call karo. Aabhar!"
+    ]
+  },
+
+  "fallback": {
+    "en-IN": [
+      "I'm sorry, I didn't quite get that. Could you say it again?",
+      "Sorry, I didn't catch that. Could you repeat it please?"
+    ],
+    "hi-IN": [
+      "माफ़ कीजिए, मुझे समझ नहीं आया। क्या आप दोबारा बोल सकते हैं?",
+      "सॉरी, मैं समझ नहीं पाई। कृपया फिर से बताइए।"
+    ],
+    "ta-IN": [
+      "Sorry, enakku puriyalai. Thayavu seydhu marupadiyum sollunga."
+    ],
+    "te-IN": [
+      "Sorry, naaku ardham kaledu. Malli cheppagalara?"
+    ],
+    "kn-IN": [
+      "Sorry, nange arthavagalilla. Dayavittu matte heli."
+    ],
+    "ml-IN": [
+      "Sorry, enikku manasilayilla. Dayavayi veendum parayamo?"
+    ],
+    "mr-IN": [
+      "Sorry, mala samajla nahi. Kripaya punha sanga."
+    ],
+    "bn-IN": [
+      "Sorry, ami bujhte pareeni. Doya kore abar bolun."
+    ],
+    "gu-IN": [
+      "Sorry, mane samjaayu nahi. Krupa kari farithi kaho."
+    ]
+  },
+
+  "handoff_confirm": {
+    "en-IN": [
+      "I don't have that information right now, but a senior representative might be able to help. Would you like me to transfer you to them?",
+      "I'm not able to answer that one myself, but I can connect you to a senior representative. Shall I transfer the call?"
+    ],
+    "hi-IN": [
+      "यह जानकारी मेरे पास नहीं है, लेकिन एक senior representative आपकी मदद कर सकते हैं। क्या मैं आपको transfer करूं?",
+      "मुझे इसकी जानकारी नहीं है, पर एक senior representative आपकी सहायता कर सकते हैं। क्या मैं call transfer कर दूं?"
+    ],
+    "ta-IN": [
+      "Indha thagaval enakku theriyaadhu, aanaal oru senior representative ungalukku udhavi seyya mudiyum. Naan transfer pannattuma?"
+    ],
+    "te-IN": [
+      "Ee vivaram naaku teliyadu, kaani oka senior representative meeku sahayam cheyagalaru. Nenu transfer cheyanaa?"
+    ],
+    "kn-IN": [
+      "Ee mahiti nannalli illa, aadare ondu senior representative nimage sahaya maadabahudu. Naanu transfer maadali ka?"
+    ],
+    "ml-IN": [
+      "Ee vivaram enikku ariyilla, pakshe oru senior representative ningale sahayikkum. Njan transfer cheyyatte?"
+    ],
+    "mr-IN": [
+      "Hi mahiti majhyakade nahi, pan ek senior representative tumhala madat karu shakto. Mi transfer karu ka?"
+    ],
+    "bn-IN": [
+      "Ei tothyo amar kache nei, kintu ekjon senior representative apnake sahajyo korte parben. Ami transfer kori?"
+    ],
+    "gu-IN": [
+      "A mahiti mari pase nathi, pan ek senior representative tamne madad kari shake chhe. Hu transfer karu?"
+    ]
+  },
+
+  "handoff_confirmed": {
+    "en-IN": [
+      "Okay, let me transfer you to a senior representative.",
+      "Sure, connecting you to a senior representative now."
+    ],
+    "hi-IN": [
+      "ठीक है, मैं आपको एक senior representative से जोड़ रही हूं।",
+      "बिल्कुल, मैं अभी आपको transfer करती हूं।"
+    ],
+    "ta-IN": [
+      "Sari, naan ungalai oru senior representative-ku transfer pandren."
+    ],
+    "te-IN": [
+      "Sare, nenu mimmalni oka senior representative ki transfer chestunnanu."
+    ],
+    "kn-IN": [
+      "Sari, naanu nimmannu ondu senior representative ge transfer maaduttiddene."
+    ],
+    "ml-IN": [
+      "Sheri, njan ningale oru senior representative-lekku transfer cheyyunnu."
+    ],
+    "mr-IN": [
+      "Thik aahe, mi tumhala ek senior representative kade transfer karte."
+    ],
+    "bn-IN": [
+      "Thik ache, ami apnake ekjon senior representative-er kache transfer korchi."
+    ],
+    "gu-IN": [
+      "Saru, hu tamne ek senior representative pase transfer kari rahi chu."
+    ]
+  },
+
+  "handoff_decline": {
+    "en-IN": [
+      "Okay, no problem. Is there anything else I can help you with?",
+      "Sure, that's alright. Anything else I can help with today?"
+    ],
+    "hi-IN": [
+      "ठीक है, कोई बात नहीं। क्या मैं आपकी किसी और चीज़ में मदद कर सकती हूं?",
+      "कोई बात नहीं। और कुछ जिसमें मैं आपकी सहायता कर सकूं?"
+    ],
+    "ta-IN": [
+      "Sari, parava illai. Vera edhaavadhu help venuma?"
+    ],
+    "te-IN": [
+      "Parledu, parledu. Inka em sahayam kavali?"
+    ],
+    "kn-IN": [
+      "Parvagilla. Innu yaava sahaya beku?"
+    ],
+    "ml-IN": [
+      "Sheri, kuzhappamilla. Vere enthenkilum sahayam venamo?"
+    ],
+    "mr-IN": [
+      "Thik aahe, kahi harkat nahi. Ajun kahi madat have aahe ka?"
+    ],
+    "bn-IN": [
+      "Thik ache, kono somossha nei. Aro kono sahajyo lagbe?"
+    ],
+    "gu-IN": [
+      "Bhalu chhe, vandho nathi. Biju kaink madad joie chhe?"
+    ]
+  }
+}
